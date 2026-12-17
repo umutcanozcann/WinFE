@@ -1,0 +1,35 @@
+# build artifacts
+*.exe
+*.syso
+dist/
+work/
+build/
+
+# local environment & field data
+yapilandirma/
+indirilen/
+imaj/
+BENIOKU.md
+
+# keys, certs, secrets
+*.pem
+*.pfx
+authorized_keys
+id_*
+*.key
+
+# media, logs, archives
+*.dd
+*.wim
+*.iso
+*.7z
+*.rar
+*.zip
+*.png
+*.jpg
+*.log
+*.evtx
+__pycache__/
+
+# embedded package binaries (built before compiling installer)
+src/winfe-kurulum/yuk/winfe-usbdisk.exe

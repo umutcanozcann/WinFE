@@ -1,0 +1,38 @@
+WinFE Uzak Disk - inceleme bilgisayarı programı (2026.12.05)
+==========================================================
+
+Ne yapar
+  WinFE flash'ı ile açılmış (ya da flash'taki WinFE-Hedef.exe'yi kendi Windows'unda çalıştıran) uzak bilgisayarın
+  disklerini, aynı ağ (Wi-Fi ya da kablo) üzerinden bu bilgisayara SALT OKUNUR olarak bağlar. Disk, bu bilgisayarda
+  fiziksel bağlıymış gibi görünür.
+
+Kullanım
+  1. Uzak bilgisayarı WinFE flash'ı ile açın; açılan pencerede ağa bağlayın. Pencere 6 haneli bir kod gösterir.
+     Uzak bilgisayar flash'tan açılamıyor ama kendi Windows'u açılıyorsa: flash'ı takıp WinFE-Hedef.exe'yi
+     çalıştırın (yönetici onayı ister); aynı pencere açılır. BitLocker'lı ve kilidi açık birim, listede
+     "Cozulmus C:" adıyla ayrı bir disk olarak görünür; bağlanacak satır odur.
+  2. Bu bilgisayarda masaüstündeki "WinFE Uzak Disk" kısayolunu açın. Hedef listede kendiliğinden görünür.
+  3. Kodu yazıp "Eşleştir"e basın; diski seçip "Hızlı bağla (iSCSI)"ye basın. Windows bir kez UAC onayı ister.
+  4. İş bitince, hedefi kapatmadan önce "Ayır"a basın.
+
+Ayır ve Kalanları ayır
+  - Ayır, seçili diski hangi yoldan bağlıysa (iSCSI, USB) ayırır.
+  - Windows diski "kullanımda" sayıp ayırmayı reddederse program bağlantıyı bu bilgisayardan keser: hedefin
+    iSCSI adresine giden geçici bir Windows Güvenlik Duvarı engeli ("WinFE-Ayir-gecici") ekler, oturum kapanınca
+    siler. Diskte o an açık olan dosyalar kapanır.
+  - Kalanları ayır, hedef listede görünmese de (Wi-Fi koptu, hedef kapandı) bu bilgisayarda bağlı kalmış bütün
+    WinFE disklerini ayırır. Kopuk bağlantıda 1,5 dakikaya kadar sürebilir.
+
+Gereksinim
+  - Windows 10/11 (64 bit). Hızlı bağlantı Windows'un kendi iSCSI başlatıcısını (MSiSCSI hizmeti) kullanır;
+    ayrı sürücü gerekmez. Program hizmeti ilk bağlantıda başlatır ve çalışır bırakır.
+  - İki bilgisayar aynı ağda olmalı. Kullanılan kapılar: UDP 3241 (keşif), TCP 3260 (iSCSI).
+  - Kurulum Windows Güvenlik Duvarı'na yalnız bu program için gelen bağlantı izni ekler. Başka bir güvenlik duvarı
+    (GlassWire vb.) kullanıyorsanız programa orada da izin verin; verilmezse hedef listesi boş kalır.
+
+"USB ile bağla" düğmesi
+  Yedek yoldur ve usbip-win2 sürücüsünü ister (ayrıca kurulur, bu kurulumla gelmez). Sürücü yoksa düğme
+  "usbip.exe bulunamadı" der; hızlı bağlantı bundan etkilenmez. Aynı disk iki yoldan birden bağlanmaz.
+
+Kaldırma
+  Ayarlar > Uygulamalar > "WinFE Uzak Disk", ya da kurulum klasöründeki Kaldir.exe.
