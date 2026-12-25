@@ -1,0 +1,54 @@
+WinFE Uzak Disk - inceleme bilgisayarı programı (1.0.0)
+=====================================================
+
+Ne yapar
+  WinFE flash'ı ile açılmış (ya da flash'taki WinFE-Hedef.exe'yi kendi Windows'unda çalıştıran) uzak bilgisayarın
+  disklerini, aynı ağ (Wi-Fi ya da kablo) üzerinden bu bilgisayara SALT OKUNUR olarak bağlar. Disk, bu bilgisayarda
+  fiziksel bağlıymış gibi görünür.
+
+Kullanım
+  1. Uzak bilgisayarı WinFE flash'ı ile açın; açılan pencerede ağa bağlayın. Pencere 6 haneli bir kod gösterir.
+     Uzak bilgisayar flash'tan açılamıyor ama kendi Windows'u açılıyorsa: flash'ı takıp WinFE-Hedef.exe'yi
+     çalıştırın (yönetici onayı ister); aynı pencere açılır. BitLocker'lı ve kilidi açık birim, listede
+     "Cozulmus C:" adıyla ayrı bir disk olarak görünür; bağlanacak satır odur.
+  2. Bu bilgisayarda masaüstündeki "WinFE Uzak Disk" kısayolunu açın. Hedef listede kendiliğinden görünür.
+  3. Kodu yazıp "Eşleştir"e basın; diskin kartındaki "Hızlı bağla (iSCSI)" düğmesine basın. Windows yönetici onayı
+     isteyebilir. Bağlanan diskin sürücü harfi kartında görünür.
+  4. İş bitince, hedefi kapatmadan önce kartındaki "Ayır"a basın.
+
+Ağdan açılış (PXE)
+  Hedefi flash olmadan, kabloyla açar. WinFE açılış ortamı bu kurulumla GELMEZ (Microsoft bileşenleri yeniden
+  dağıtılamaz); kendi hazırladığınız ortamı kurulum klasöründe "medya" adıyla bulundurun (EFI, Boot, sources).
+  BIOS/CSM hedefler için "pxe" klasörü de gerekir; ayrıntı proje sayfasındaki README dosyasında.
+  1. Bu bilgisayara AYRI bir Ethernet adaptörü takın, hedefi ona kabloyla bağlayın.
+  2. "PXE adaptörü" listesinden seçip "PXE başlat"a basın. Adaptörün sabit adresi yoksa program 192.168.123.1/24
+     verir; bu, bilgisayarın ağ ayarında KALICI bir değişikliktir. İnternete çıkan adaptör listelenmez.
+  3. Hedefte ağdan açılışı seçin. Hedefe ağ geçidi ve DNS verilmez. Yalnız 64 bit (x64) makineler açılır.
+  Pencere kapanınca PXE sunucusu da kapanır; hedef adresini ondan aldığı için çalışırken pencereyi kapatmayın.
+
+Ayır ve Kalanları ayır
+  - Ayır, seçili diski hangi yoldan bağlıysa (iSCSI, USB) ayırır.
+  - Windows diski "kullanımda" sayıp ayırmayı reddederse program bağlantıyı bu bilgisayardan keser: hedefin
+    iSCSI adresine giden geçici bir Windows Güvenlik Duvarı engeli ("WinFE-Ayir-gecici") ekler, oturum kapanınca
+    siler. Diskte o an açık olan dosyalar kapanır.
+  - Kalanları ayır, hedef listede görünmese de (Wi-Fi koptu, hedef kapandı) bu bilgisayarda bağlı kalmış bütün
+    WinFE disklerini ayırır. Kopuk bağlantıda 1,5 dakikaya kadar sürebilir.
+
+Gereksinim
+  - Windows 10/11 (64 bit). Hızlı bağlantı Windows'un kendi iSCSI başlatıcısını (MSiSCSI hizmeti) kullanır;
+    ayrı sürücü gerekmez. Program hizmeti ilk bağlantıda başlatır ve çalışır bırakır.
+  - İki bilgisayar aynı ağda olmalı. Kullanılan kapılar: UDP 3241 (keşif), TCP 3260 (iSCSI),
+    TCP 3240 (USB/IP); PXE için UDP 67 ve 69.
+  - Kurulum Windows Güvenlik Duvarı'na yalnız bu program için gelen bağlantı izni ekler. Başka bir güvenlik duvarı
+    (GlassWire vb.) kullanıyorsanız programa orada da izin verin; verilmezse hedef listesi boş kalır.
+
+"USB ile bağla" düğmesi
+  Yedek yoldur ve usbip-win2 sürücüsünü ister (ayrıca kurulur, bu kurulumla gelmez). Sürücü yoksa düğme
+  "usbip.exe bulunamadı" der; hızlı bağlantı bundan etkilenmez. Aynı disk iki yoldan birden bağlanmaz.
+
+Kaldırma
+  Ayarlar > Uygulamalar > "WinFE Uzak Disk", ya da kurulum klasöründeki Kaldir.exe.
+
+Lisans
+  Apache License 2.0 (LICENSE). Bağlı üçüncü taraf kod: THIRD-PARTY-NOTICES.md. Microsoft ya da winfe.net ile
+  bağlantısı yoktur. Donanımsal yazma engelleyici değildir.
